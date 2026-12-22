@@ -1,0 +1,12 @@
+# Lo que genera macOS al abrir carpetas
+.DS_Store
+
+# Entornos y cachés de Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datos de los contenedores: se regeneran y no son fuente
+data/
+*.log

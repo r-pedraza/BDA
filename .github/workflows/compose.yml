@@ -1,0 +1,36 @@
+name: Compose
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate every docker-compose.yml in the repository
+        # Each task folder may ship its own compose file. Until there is one, this job has nothing
+        # to do and says so instead of failing: a check that is red on an empty repo teaches nothing.
+        run: |
+          mapfile -t files < <(git ls-files '*docker-compose.yml')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No docker-compose.yml tracked yet: nothing to validate."
+            exit 0
+          fi
+          status=0
+          for file in "${files[@]}"; do
+            echo "== ${file}"
+            if docker compose -f "${file}" config -q; then
+              echo "   ok"
+            else
+              echo "   FAILED" >&2
+              status=1
+            fi
+          done
+          exit "${status}"
