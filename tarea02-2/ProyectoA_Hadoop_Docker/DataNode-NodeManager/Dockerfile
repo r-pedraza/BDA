@@ -50,7 +50,9 @@ EXPOSE 50000-50050 50100-50200
 USER hdadmin
 
 # Definimos las variables de entorno
-ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-amd64/
+# OpenJDK 8 installs under java-8-openjdk-<arch>: arm64 on Apple Silicon, amd64 on x86/Windows.
+# This project is built and documented on macOS (arm64); change the suffix when building elsewhere.
+ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-arm64/
 ENV HADOOP_HOME ${BASE_DIR}/hadoop/
 ENV HADOOP_CONF_DIR ${HADOOP_HOME}/etc/hadoop/
 ENV PATH ${PATH}:${HADOOP_HOME}/bin/:${HADOOP_HOME}/sbin/
