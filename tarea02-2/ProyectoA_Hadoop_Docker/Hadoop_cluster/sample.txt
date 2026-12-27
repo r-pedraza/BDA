@@ -1,0 +1,10 @@
+La energía solar es limpia y renovable.
+La energía solar reduce el coste de la factura.
+El excedente solar se aprovecha cargando el coche eléctrico.
+La batería almacena el excedente solar del mediodía.
+Hadoop reparte los bloques entre los DataNodes.
+El NameNode guarda los metadatos de cada bloque.
+MapReduce divide el trabajo en map y reduce.
+YARN asigna contenedores a cada tarea.
+La energía solar no emite CO2 al generar electricidad.
+El clúster procesa el texto en paralelo.
