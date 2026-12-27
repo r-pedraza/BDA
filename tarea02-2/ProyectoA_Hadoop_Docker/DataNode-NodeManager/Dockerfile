@@ -1,18 +1,18 @@
 # Usamos como base el contenedor creado anteriormente
 FROM hadoop-base-image:latest
 
-MAINTAINER https://www.proyectoa.com
+LABEL maintainer="https://www.proyectoa.com"
 
 # Cambiamos al usuario root
 USER root
 
 # Definimos las variables de entorno
-ENV HADOOP_VERSION 3.3.6
-ENV LOG_TAG "[DNNM Hadoop_${HADOOP_VERSION}]:"
-ENV BASE_DIR /opt/bd
-ENV HADOOP_HOME ${BASE_DIR}/hadoop/
-ENV HADOOP_CONF_DIR ${HADOOP_HOME}/etc/hadoop/
-ENV DATA_DIR /var/data/hadoop/hdfs
+ENV HADOOP_VERSION=3.3.6
+ENV LOG_TAG="[DNNM Hadoop_${HADOOP_VERSION}]:"
+ENV BASE_DIR=/opt/bd
+ENV HADOOP_HOME=${BASE_DIR}/hadoop/
+ENV HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop/
+ENV DATA_DIR=/var/data/hadoop/hdfs
 
 # Creamos las carpetas para los datos de HDFS del DataNode y hacemos el usuario hdadmin propietario de ellas
 # En un entorno de producción se deberían indicar varias carpetas separadas
@@ -52,10 +52,10 @@ USER hdadmin
 # Definimos las variables de entorno
 # OpenJDK 8 installs under java-8-openjdk-<arch>: arm64 on Apple Silicon, amd64 on x86/Windows.
 # This project is built and documented on macOS (arm64); change the suffix when building elsewhere.
-ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-arm64/
-ENV HADOOP_HOME ${BASE_DIR}/hadoop/
-ENV HADOOP_CONF_DIR ${HADOOP_HOME}/etc/hadoop/
-ENV PATH ${PATH}:${HADOOP_HOME}/bin/:${HADOOP_HOME}/sbin/
+ENV JAVA_HOME=/usr/lib/jvm/java-8-openjdk-arm64/
+ENV HADOOP_HOME=${BASE_DIR}/hadoop/
+ENV HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop/
+ENV PATH=${PATH}:${HADOOP_HOME}/bin/:${HADOOP_HOME}/sbin/
 
 # Establecemos el directorio de trabajo
 WORKDIR ${HADOOP_HOME}

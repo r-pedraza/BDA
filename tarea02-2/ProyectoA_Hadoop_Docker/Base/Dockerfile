@@ -1,16 +1,16 @@
 # Desplegamos una máquina con el SO Linux Ubuntu
 FROM ubuntu:latest
 
-MAINTAINER https://www.proyectoa.com
+LABEL maintainer="https://www.proyectoa.com"
 
 # Cambiamos al usuario root
 USER root
 
 # Establecemos las variables
-ENV HADOOP_VERSION 3.3.6
-ENV BASE_DIR /opt/bd
-ENV LOG_TAG "[BASE Hadoop_${HADOOP_VERSION}]:"
-ENV REPOSITORY https://dlcdn.apache.org/hadoop/common
+ENV HADOOP_VERSION=3.3.6
+ENV BASE_DIR=/opt/bd
+ENV LOG_TAG="[BASE Hadoop_${HADOOP_VERSION}]:"
+ENV REPOSITORY=https://dlcdn.apache.org/hadoop/common
 
 # Instalamos el software necesario para Hadoop
 RUN echo "$LOG_TAG actualizando e instalando paquetes básicos" && \
