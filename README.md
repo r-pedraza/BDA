@@ -26,7 +26,7 @@ está cerrada; al cerrar se etiqueta.
 ## Estructura
 
 ```
-tarea02-2/   # README, cluster/, capturas/ y el PDF de entrega
+tarea02-2/   # README, ProyectoA_Hadoop_Docker/, capturas/ y el PDF de entrega
 ```
 
 ## Entregables

@@ -41,8 +41,35 @@ No se admiten documentos que sean solo capturas sin explicación.
 ## Contenido de la carpeta
 
 ```
-README.md     este fichero
-cluster/      docker-compose.yml y la configuración de Hadoop
-capturas/     pantallas de la práctica, numeradas en orden
-*.pdf         el manual que se sube a Avanza
+README.md                 este fichero
+ProyectoA_Hadoop_Docker/  la estructura sugerida: Base, NameNode, ResourceManager,
+                          DataNode-NodeManager y docker-compose.yml
+capturas/                 pantallas de la práctica, numeradas en orden
+*.pdf                     el manual que se sube a Avanza
 ```
+
+### Entorno de construcción
+
+El proyecto se construye y documenta en macOS (Apple Silicon). Ubuntu instala OpenJDK 8 bajo
+`java-8-openjdk-<arch>`, así que los tres Dockerfiles fijan
+`JAVA_HOME=/usr/lib/jvm/java-8-openjdk-arm64/`. En Linux o Windows sobre amd64 esa misma ruta
+termina en `-amd64`: es el único cambio necesario para construirlo allí.
+
+### Avisos de build y de compose
+
+La construcción avisaba de cinco cosas y `docker compose` de una más, todas heredadas de la guía
+original. Están corregidas en los cuatro Dockerfiles y en el compose, y comprobado que ya no
+aparecen: `docker build --check` en los cuatro contextos termina con «no warnings found» y
+`docker compose config` no imprime nada.
+
+- `MAINTAINER …` pasa a `LABEL maintainer="…"`. La instrucción MAINTAINER está obsoleta; LABEL es
+  metadato OCI y no cambia la imagen. Una línea por Dockerfile.
+- `ENV clave valor` pasa a `ENV clave=valor`. El formato con espacio es el legado y deja el valor
+  ambiguo; con `=` queda delimitado. Donde el valor lleva espacios (LOG_TAG) se mantiene
+  entrecomillado.
+- `version: '3.9'` desaparece del compose: Compose v2 ignora esa clave y avisa. Ni la red ni los
+  servicios dependen de ella.
+
+Consecuencia práctica: cambiar los `ENV` invalida la caché de las capas posteriores, así que la
+siguiente construcción de la imagen base repite el `apt-get` y la descarga de Hadoop. Para el
+manual viene bien: la captura del build enseña el proceso completo en vez de una fila de CACHED.
